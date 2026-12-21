@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter, JetBrains_Mono, Orbitron } from "next/font/google";
 import { Suspense } from "react";
 import { GlobalAnnouncementBar } from "@/components/global-announcement-bar/global-announcement-bar";
+import { SiteFooter } from "@/components/site/site-footer";
+import { SiteHeader } from "@/components/site/site-header";
 import "./globals.css";
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] });
@@ -32,9 +34,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={null}>
           <GlobalAnnouncementBar />
         </Suspense>
+        <SiteHeader />
         <main id="main" className="flex-1">
           {children}
         </main>
+        <SiteFooter />
       </body>
     </html>
   );
