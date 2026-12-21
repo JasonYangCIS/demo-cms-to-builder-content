@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
+/* Xenosphere theme, matched to the reference Builder Shop site. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --void-0: #06090f;
+  --void-1: #0a1018;
+  --void-2: #0d1420;
+  --void-3: #131c2e;
+  --void-4: #1a2740;
+  --ink-0: #eaf6f5;
+  --ink-1: #b8c8d4;
+  --ink-2: #7d8ea2;
+  --ink-3: #4a5668;
+  --cyan-1: #1a8a8c;
+  --cyan-2: #3dd9d6;
+  --cyan-3: #7af0ee;
+  --violet-1: #5e2db5;
+  --violet-2: #a76bff;
+  --violet-3: #d6a8ff;
+  --danger: #ff5a7a;
+  --success: #4ee0a8;
+  --chamfer: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-void-0: var(--void-0);
+  --color-void-1: var(--void-1);
+  --color-void-2: var(--void-2);
+  --color-void-3: var(--void-3);
+  --color-void-4: var(--void-4);
+  --color-ink-0: var(--ink-0);
+  --color-ink-1: var(--ink-1);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-cyan-1: var(--cyan-1);
+  --color-cyan-2: var(--cyan-2);
+  --color-cyan-3: var(--cyan-3);
+  --color-violet-1: var(--violet-1);
+  --color-violet-2: var(--violet-2);
+  --color-violet-3: var(--violet-3);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-orbitron), "Arial Narrow", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--void-1);
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--void-1);
+  color: var(--ink-0);
+  font-family: var(--font-sans);
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan-2);
+  outline-offset: 2px;
+}
+
+.chamfer {
+  clip-path: var(--chamfer);
+}
+
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.ticker-track {
+  animation: ticker 40s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+  }
 }

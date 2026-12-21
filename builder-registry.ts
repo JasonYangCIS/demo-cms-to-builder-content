@@ -1,47 +1,36 @@
 import type { RegisteredComponent } from "@builder.io/sdk-react";
-import { Hero } from "@/components/builder/hero";
-import { FeatureGrid } from "@/components/builder/feature-grid";
-import { CallToAction } from "@/components/builder/call-to-action";
+import { announcementBarBuilder } from "@/components/builder/announcement-bar/announcement-bar.builder";
+import { blogCalloutBuilder } from "@/components/builder/blog-callout/blog-callout.builder";
+import { blogCtaBuilder } from "@/components/builder/blog-cta/blog-cta.builder";
+import { blogTableBuilder } from "@/components/builder/blog-table/blog-table.builder";
+import { compareCardsBuilder } from "@/components/builder/compare-cards/compare-cards.builder";
+import { faqListBuilder } from "@/components/builder/faq-list/faq-list.builder";
+import { heroCenteredBuilder } from "@/components/builder/hero-centered/hero-centered.builder";
+import { listIconBuilder } from "@/components/builder/list-icon/list-icon.builder";
+import { productCardBuilder } from "@/components/builder/product-card/product-card.builder";
+import { productGridBuilder } from "@/components/builder/product-grid/product-grid.builder";
+import { productGridSelectedBuilder } from "@/components/builder/product-grid-selected/product-grid-selected.builder";
+import { sigilForgeBuilder } from "@/components/builder/sigil-forge/sigil-forge.builder";
 
+/**
+ * Components editors can use in Builder. Each one lives in
+ * components/builder/<name>/ as <name>.tsx (the component) and
+ * <name>.builder.ts (its Builder registration: display name and inputs).
+ *
+ * Names are what Builder stores in content, so renaming one breaks existing
+ * entries.
+ */
 export const customComponents: RegisteredComponent[] = [
-  {
-    component: Hero,
-    name: "Hero",
-    inputs: [
-      { name: "heading", type: "text", defaultValue: "Your headline here" },
-      { name: "subheading", type: "longText", defaultValue: "A short supporting message." },
-      { name: "ctaText", type: "text", defaultValue: "Get started" },
-      { name: "ctaLink", type: "url", defaultValue: "/" },
-    ],
-  },
-  {
-    component: FeatureGrid,
-    name: "Feature Grid",
-    inputs: [
-      { name: "heading", type: "text", defaultValue: "Features" },
-      {
-        name: "features",
-        type: "list",
-        defaultValue: [
-          { title: "Feature one", description: "Describe the first feature." },
-          { title: "Feature two", description: "Describe the second feature." },
-          { title: "Feature three", description: "Describe the third feature." },
-        ],
-        subFields: [
-          { name: "title", type: "text", defaultValue: "Feature" },
-          { name: "description", type: "longText", defaultValue: "Description" },
-        ],
-      },
-    ],
-  },
-  {
-    component: CallToAction,
-    name: "Call To Action",
-    inputs: [
-      { name: "heading", type: "text", defaultValue: "Ready to start?" },
-      { name: "body", type: "longText", defaultValue: "Tell visitors what to do next." },
-      { name: "buttonText", type: "text", defaultValue: "Contact us" },
-      { name: "buttonLink", type: "url", defaultValue: "/" },
-    ],
-  },
+  heroCenteredBuilder,
+  sigilForgeBuilder,
+  listIconBuilder,
+  productGridBuilder,
+  productCardBuilder,
+  productGridSelectedBuilder,
+  compareCardsBuilder,
+  faqListBuilder,
+  announcementBarBuilder,
+  blogCalloutBuilder,
+  blogCtaBuilder,
+  blogTableBuilder,
 ];
