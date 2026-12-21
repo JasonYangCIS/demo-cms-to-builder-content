@@ -1,6 +1,7 @@
 import { fetchOneEntry } from "@builder.io/sdk-react";
 import { cacheLife, cacheTag } from "next/cache";
 import { BuilderEntry } from "@/components/builder-entry/builder-entry";
+import { HideInOtherModelEditor } from "./hide-in-other-model-editor";
 
 const apiKey = process.env.NEXT_PUBLIC_BUILDER_API_KEY!;
 const MODEL = "announcement-bar";
@@ -31,5 +32,9 @@ export async function GlobalAnnouncementBar() {
     console.error("[builder] announcement-bar fetch failed:", (error as Error).message);
     return null;
   });
-  return <BuilderEntry content={content} apiKey={apiKey} model={MODEL} />;
+  return (
+    <HideInOtherModelEditor model={MODEL}>
+      <BuilderEntry content={content} apiKey={apiKey} model={MODEL} />
+    </HideInOtherModelEditor>
+  );
 }

@@ -6,6 +6,8 @@ import { prefetchShopifyData } from "@/lib/shopify/prefetch";
 
 const apiKey = process.env.NEXT_PUBLIC_BUILDER_API_KEY!;
 
+// Optional catch-all, so "/" is served by the Builder `page` entry too (a
+// separate app/page.tsx would take precedence over it).
 // Builder content is fetched per request; allow a blocking route so unknown
 // paths still return a real 404 status.
 export const instant = false;
@@ -14,7 +16,7 @@ export default async function Page({
   params,
   searchParams,
 }: {
-  params: Promise<{ page: string[] }>;
+  params: Promise<{ page?: string[] }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
 }) {
   const { page } = await params;
