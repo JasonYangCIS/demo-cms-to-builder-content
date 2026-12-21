@@ -6,6 +6,7 @@ import { blogTableBuilder } from "@/components/builder/blog-table/blog-table.bui
 import { compareCardsBuilder } from "@/components/builder/compare-cards/compare-cards.builder";
 import { faqListBuilder } from "@/components/builder/faq-list/faq-list.builder";
 import { heroCenteredBuilder } from "@/components/builder/hero-centered/hero-centered.builder";
+import { heroSplitBuilder } from "@/components/builder/hero-split/hero-split.builder";
 import { listIconBuilder } from "@/components/builder/list-icon/list-icon.builder";
 import { productCardBuilder } from "@/components/builder/product-card/product-card.builder";
 import { productGridBuilder } from "@/components/builder/product-grid/product-grid.builder";
@@ -22,6 +23,7 @@ import { sigilForgeBuilder } from "@/components/builder/sigil-forge/sigil-forge.
  */
 export const customComponents: RegisteredComponent[] = [
   heroCenteredBuilder,
+  heroSplitBuilder,
   sigilForgeBuilder,
   listIconBuilder,
   productGridBuilder,
