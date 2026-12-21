@@ -3,6 +3,9 @@ import { notFound } from "next/navigation";
 import { PostGrid } from "@/components/blog/post-card";
 import { getPostsByCategory } from "@/lib/builder/blog";
 
+// Slugs are not known at build time; render on demand (data is cached in lib/builder).
+export const instant = false;
+
 type Props = { params: Promise<{ slug: string }> };
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {

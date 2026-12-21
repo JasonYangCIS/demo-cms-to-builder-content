@@ -1,8 +1,15 @@
 import Link from "next/link";
 import { FOOTER_LINKS, NAV_LINKS, SITE_NAME } from "./nav";
 
+/** The year is read inside a cache scope so the footer can be prerendered. */
+async function currentYear() {
+  "use cache";
+  return new Date().getFullYear();
+}
+
 /** Site-wide footer: brand, navigation and utility links. */
-export function SiteFooter() {
+export async function SiteFooter() {
+  const year = await currentYear();
   return (
     <footer className="border-t border-void-4 bg-void-1">
       <div className="mx-auto grid w-full max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2">
@@ -25,7 +32,7 @@ export function SiteFooter() {
         </nav>
       </div>
       <div className="border-t border-void-4 px-4 py-4 text-center font-mono text-xs text-ink-3">
-        © {new Date().getFullYear()} {SITE_NAME}
+        © {year} {SITE_NAME}
       </div>
     </footer>
   );
