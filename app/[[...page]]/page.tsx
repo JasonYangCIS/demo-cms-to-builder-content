@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { PostShell } from "@/components/blog/post-shell";
 import { BuilderEntry } from "@/components/builder-entry/builder-entry";
 import { getPageEntry, PAGE_MODELS } from "@/lib/builder/entry";
 import { sanitizeRichTextInputs } from "@/lib/builder/sanitize-content";
@@ -61,12 +62,17 @@ export default async function Page(props: PageProps) {
   // and hand them down as data. The blocks render from props.
   const shopify = await prefetchShopifyData(content?.data?.blocks);
 
-  return (
+  const entry = (
     <BuilderEntry
       model={model}
       content={sanitizeRichTextInputs(content)}
       apiKey={apiKey}
       data={{ shopify }}
     />
+  );
+  return model === "blog-article" && content?.data ? (
+    <PostShell data={content.data}>{entry}</PostShell>
+  ) : (
+    entry
   );
 }

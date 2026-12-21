@@ -23,6 +23,8 @@ export const getPageEntry = cache(async (urlPath: string, search: string, isPrev
       apiKey,
       options: {
         ...getBuilderSearchParams(query),
+        // Resolve the author and category references on blog posts.
+        ...(model === "blog-article" ? { includeRefs: true } : {}),
         // Local development only: `?builder.preview=<model>` shows draft entries.
         // Production never serves drafts from this route.
         ...(isPreviewing && process.env.NODE_ENV !== "production"

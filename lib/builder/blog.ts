@@ -14,13 +14,21 @@ export type BlogListItem = {
   publishedAt?: string;
   updatedAt?: string;
   featured: boolean;
-  categories: { name: string; slug: string }[];
-  author?: string;
+  categories: { name: string; slug: string; description?: string }[];
+  author?: { name: string; slug: string; role?: string; bio?: string };
+  noIndex: boolean;
 };
 
 type Ref = { value?: { data?: Record<string, unknown> } } | undefined;
 
 const str = (v: unknown) => (typeof v === "string" && v ? v : undefined);
+
+function authorOf(ref: Ref): BlogListItem["author"] {
+  const a = ref?.value?.data;
+  const name = str(a?.name);
+  const slug = str(a?.slug);
+  return name && slug ? { name, slug, role: str(a?.role), bio: str(a?.bio) } : undefined;
+}
 
 /**
  * Published `blog-article` entries for the listing page. Cached for a few
@@ -47,7 +55,8 @@ export async function getBlogList(): Promise<BlogListItem[]> {
       ? d.categories.flatMap((c: { category?: Ref }) => {
           const cd = c?.category?.value?.data;
           const name = str(cd?.name);
-          return name ? [{ name, slug: str(cd?.slug) ?? "" }] : [];
+          const slug = str(cd?.slug);
+          return name && slug ? [{ name, slug, description: str(cd?.description) }] : [];
         })
       : [];
     return [
@@ -63,11 +72,24 @@ export async function getBlogList(): Promise<BlogListItem[]> {
         updatedAt: str(d.updatedAt),
         featured: d.featured === true,
         categories,
-        author: str((d.author as Ref)?.value?.data?.name),
+        author: authorOf(d.author as Ref),
+        noIndex: d.noIndex === true,
       } satisfies BlogListItem,
     ];
   });
   // Newest first by publish date (falling back to updated date), then title.
   const when = (i: BlogListItem) => Date.parse(i.publishedAt ?? i.updatedAt ?? "") || 0;
   return items.sort((a, b) => when(b) - when(a) || a.title.localeCompare(b.title));
+}
+
+export async function getPostsByCategory(slug: string) {
+  const posts = (await getBlogList()).filter((p) => p.categories.some((c) => c.slug === slug));
+  const category = posts[0]?.categories.find((c) => c.slug === slug);
+  return category ? { category, posts } : null;
+}
+
+export async function getPostsByAuthor(slug: string) {
+  const posts = (await getBlogList()).filter((p) => p.author?.slug === slug);
+  const author = posts[0]?.author;
+  return author ? { author, posts } : null;
 }
