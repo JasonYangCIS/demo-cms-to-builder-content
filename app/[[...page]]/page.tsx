@@ -1,6 +1,7 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { fetchOneEntry, getBuilderSearchParams } from "@builder.io/sdk-react";
 import { BuilderEntry } from "@/components/builder-entry/builder-entry";
+import { getPageEntry, PAGE_MODELS } from "@/lib/builder/entry";
 import { sanitizeRichTextInputs } from "@/lib/builder/sanitize-content";
 import { prefetchShopifyData } from "@/lib/shopify/prefetch";
 
@@ -12,34 +13,49 @@ const apiKey = process.env.NEXT_PUBLIC_BUILDER_API_KEY!;
 // paths still return a real 404 status.
 export const instant = false;
 
-export default async function Page({
-  params,
-  searchParams,
-}: {
+type PageProps = {
   params: Promise<{ page?: string[] }>;
   searchParams: Promise<Record<string, string | string[] | undefined>>;
-}) {
+};
+
+async function resolve({ params, searchParams }: PageProps) {
   const { page } = await params;
   const query = await searchParams;
   const urlPath = "/" + (page?.join("/") ?? "");
-
+  const search = new URLSearchParams(
+    Object.entries(query).flatMap(([k, v]) => (v === undefined ? [] : [[k, Array.isArray(v) ? v[0] : v]])),
+  ).toString();
   const isPreviewing = Boolean(query["builder.preview"]);
+  const found = await getPageEntry(urlPath, search, isPreviewing);
+  return { found, isPreviewing };
+}
 
-  const content = await fetchOneEntry({
-    model: "page",
-    apiKey,
-    options: {
-      ...getBuilderSearchParams(query as Record<string, string>),
-      // Local development only: `?builder.preview=page` shows draft entries.
-      // Production never serves drafts from this route.
-      ...(isPreviewing && process.env.NODE_ENV !== "production"
-        ? { includeUnpublished: true }
-        : {}),
-    },
-    userAttributes: { urlPath },
-  });
+const text = (value: unknown) => (typeof value === "string" && value.trim() ? value : undefined);
 
-  if (!content && !isPreviewing) notFound();
+/** SEO fields stored on the Builder entry (see docs/post-migration.md). */
+export async function generateMetadata(props: PageProps): Promise<Metadata> {
+  const { found } = await resolve(props);
+  const data = found?.content.data;
+  if (!data) return {};
+  const title = text(data.seoTitle) ?? text(data.title);
+  const description = text(data.seoDescription) ?? text(data.description);
+  const canonical = text(data.canonicalUrl);
+  const ogImage = text(data.ogImage);
+  return {
+    ...(title ? { title } : {}),
+    ...(description ? { description } : {}),
+    ...(canonical ? { alternates: { canonical } } : {}),
+    ...(data.noIndex === true ? { robots: { index: false, follow: false } } : {}),
+    ...(ogImage ? { openGraph: { title, description, images: [ogImage] } } : {}),
+  };
+}
+
+export default async function Page(props: PageProps) {
+  const { found, isPreviewing } = await resolve(props);
+  if (!found && !isPreviewing) notFound();
+
+  const content = found?.content ?? null;
+  const model = found?.model ?? PAGE_MODELS[0];
 
   // Fetch the Shopify products the entry's blocks need here, on the server,
   // and hand them down as data. The blocks render from props.
@@ -47,7 +63,7 @@ export default async function Page({
 
   return (
     <BuilderEntry
-      model="page"
+      model={model}
       content={sanitizeRichTextInputs(content)}
       apiKey={apiKey}
       data={{ shopify }}
