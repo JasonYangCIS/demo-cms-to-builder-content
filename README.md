@@ -19,6 +19,7 @@ Open [http://localhost:3000](http://localhost:3000).
 
 - **SDK:** [`@builder.io/sdk-react`](https://www.builder.io/c/docs/developers).
 - **Route:** `app/[...page]/page.tsx` is a catch-all that fetches the Builder `page` entry matching the URL and renders it inside the root layout. Existing routes (such as `/`) take precedence, and unknown paths without a Builder entry return a 404.
+- **Real 404s:** with Cache Components the page shell streams with a 200 before the route can call `notFound()`, so `proxy.ts` asks Builder whether an entry exists for the path first and rewrites to `app/builder-404` (a real 404) when it doesn't. If you add a new top-level route (e.g. `/blog`), add it to the matcher exclusions in `proxy.ts`, or the proxy will 404 it.
 - **Components:** `builder-registry.ts` registers the components editors can use in the visual editor (Hero, Feature Grid, Call To Action). Their source lives in `components/builder/`.
 - **Preview URL:** the `page` model's preview URL in Builder must point to a running copy of this site (`http://localhost:3000` for local editing).
 
